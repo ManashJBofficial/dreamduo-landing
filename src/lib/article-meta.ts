@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Post } from "@/lib/blog";
 import type { Crumb } from "@/components/article-layout";
 import { getAuthor } from "@/lib/authors";
+import { getFaqItems } from "@/lib/faq";
 import { getLocalImageSize } from "@/lib/images";
 
 /**
@@ -65,6 +66,7 @@ export function articleMetadata(entry: Post, path: string): Metadata {
 export function articleJsonLd(entry: Post, path: string, crumbs: Crumb[]) {
   const url = `${SITE_URL}${path}`;
   const author = getAuthor(entry.author);
+  const faqs = getFaqItems(entry.content);
 
   return [
     {
@@ -117,5 +119,19 @@ export function articleJsonLd(entry: Post, path: string, crumbs: Crumb[]) {
         { "@type": "ListItem", position: crumbs.length + 2, name: entry.title, item: url },
       ],
     },
+    ...(faqs.length
+      ? [{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          mainEntityOfPage: { "@type": "WebPage", "@id": url },
+          inLanguage: "en-US",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }]
+      : []),
   ];
 }
