@@ -139,7 +139,7 @@ for (const route of routes) {
     assert.equal(article["@id"], `${origin}${route}#article`, `${route} needs a stable article identity`);
     assert.equal(article.inLanguage, "en-US", `${route} schema must identify the article language`);
     assert.equal(article.isAccessibleForFree, true, `${route} must describe its freely readable article accurately`);
-    if (["/blog/dirty-questions-to-ask-your-partner-over-text", "/blog/30-spicy-questions-to-ask-your-long-distance-partner"].includes(route)) {
+    if (["/blog/dirty-questions-to-ask-your-partner-over-text", "/blog/30-spicy-questions-to-ask-your-long-distance-partner", "/blog/dirty-questions-to-ask-your-boyfriend-over-text", "/blog/freaky-questions-to-ask-your-girlfriend-over-text"].includes(route)) {
       assert.match(html, /name="rating" content="adult"/, "The explicit article needs page-specific adult metadata");
       assert.equal(article.isFamilyFriendly, false, "The explicit article must be classified accurately in its schema");
     } else {
@@ -173,11 +173,15 @@ for (const route of routes) {
 }
 const flirtyArticle = pageHtml.get("/blog/flirty-questions-to-ask-your-partner-over-text");
 if (flirtyArticle) {
-  // Verify the actual HTML lists so the inline CTA cannot hide or reset the prompts.
-  const lists = [...flirtyArticle.matchAll(/<ol\b([^>]*)>([\s\S]*?)<\/ol>/g)];
-  const questions = lists.filter(([ , , list]) => [...list.matchAll(/<li\b/g)].length === 25);
-  assert.equal(questions.length, 2, "The flirty guide must render all 50 questions in HTML");
-  assert.match(questions[1][1], /\bstart="26"/, "The question list must resume at 26 after the CTA");
+  // Check continuous numbering across the sections and the inline CTA.
+  const questionLists = [...flirtyArticle.matchAll(/<ol\b([^>]*\blist-decimal\b[^>]*)>([\s\S]*?)<\/ol>/g)];
+  let nextQuestion = 1;
+  for (const [, attributes, list] of questionLists) {
+    const start = Number(attributes.match(/\bstart="(\d+)"/)?.[1] ?? 1);
+    assert.equal(start, nextQuestion, "The flirty guide must keep continuous question numbering");
+    nextQuestion += [...list.matchAll(/<li\b/g)].length;
+  }
+  assert.equal(nextQuestion - 1, 50, "The flirty guide must render all 50 questions in HTML");
 }
 for (const route of internal) {
   const response = await fetch(new URL(route, base));

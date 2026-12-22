@@ -28,7 +28,8 @@ const optimizer = new Beasties({
   pruneSource: false, // Preserve full CSS for interactive states and navigation.
   reduceInlineStyles: false,
   mergeStylesheets: true,
-  allowRules: [/\[data-open=/, /\[data-qr-device=/],
+  // Beasties cannot match Tailwind's :where() spacing selectors; without them long text shifts.
+  allowRules: [/\[data-open=/, /\[data-qr-device=/, /:where\(\.(?:[a-z]+\\:)?(?:space|divide)-/],
   logLevel: "warn",
 });
 

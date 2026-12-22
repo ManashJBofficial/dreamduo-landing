@@ -22,7 +22,9 @@ const manrope = localFont({
   variable: "--font-manrope",
   weight: "400 700",
   display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+  // The automatic Arial match runs narrow, so lines rewrap when Manrope loads. See globals.css.
+  adjustFontFallback: false,
+  fallback: ["Manrope Fallback Tuned", "ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 const siteUrl = "https://dreamduo.app";

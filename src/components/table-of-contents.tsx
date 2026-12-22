@@ -141,7 +141,7 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
       <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
         Table of contents
       </p>
-      <div className="mt-4 max-h-[calc(100vh-22rem)] overflow-y-auto pr-2">
+      <div className="mt-4 max-h-[calc(100vh-22rem)] overflow-y-auto pr-3">
         <TocList headings={headings} active={active} onSelect={select} />
       </div>
     </nav>

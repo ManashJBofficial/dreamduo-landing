@@ -10,6 +10,7 @@ import { ArticleAppCTA } from "@/components/article-app-cta";
 import { EditorialPhoto } from "@/components/editorial-photo";
 import { ArticleDownload } from "@/components/article-download";
 import { CheckInWorksheet, GuideDownloads, GuideProduct, GuideVisual, QuestionCalendar, VisitChecklist } from "@/components/guide-toolkit";
+import { StoreSourceLink } from "@/components/store-source-link";
 import { VisitBudget } from "@/components/visit-budget";
 import { TextingQuestionPicker, TextingQuestions, TextingStockPhoto } from "@/components/texting-guide";
 
@@ -34,6 +35,8 @@ function toId(children: ReactNode): string {
   return slugify(textOf(children));
 }
 
+const ARTICLE_LINK = "font-semibold text-rose-600 underline decoration-rose-200 underline-offset-2 transition-colors hover:text-rose-700 hover:decoration-rose-400";
+
 function Anchor({ href = "", children, ...props }: ComponentPropsWithoutRef<"a">) {
   const isInternal = href.startsWith("/") || href.startsWith("#");
 
@@ -41,7 +44,7 @@ function Anchor({ href = "", children, ...props }: ComponentPropsWithoutRef<"a">
     return (
       <Link
         href={href}
-        className="font-semibold text-rose-600 underline decoration-rose-200 underline-offset-2 transition-colors hover:text-rose-700 hover:decoration-rose-400"
+        className={ARTICLE_LINK}
         {...props}
       >
         {children}
@@ -56,12 +59,16 @@ function Anchor({ href = "", children, ...props }: ComponentPropsWithoutRef<"a">
       // noopener for the security win; leaving referrer intact means sites we
       // cite can see the traffic came from us, which is how outreach starts.
       rel="noopener"
-      className="font-semibold text-rose-600 underline decoration-rose-200 underline-offset-2 transition-colors hover:text-rose-700 hover:decoration-rose-400"
+      className={ARTICLE_LINK}
       {...props}
     >
       {children}
     </a>
   );
+}
+
+function ArticleStoreLink(props: ComponentPropsWithoutRef<typeof StoreSourceLink>) {
+  return <StoreSourceLink {...props} className={ARTICLE_LINK} />;
 }
 
 /**
@@ -71,7 +78,7 @@ function Anchor({ href = "", children, ...props }: ComponentPropsWithoutRef<"a">
  * Full /paths still work, for sharing an image between posts.
  */
 export function createMdxComponents(assetBase: string) {
-  return { ...baseComponents, ArticleAppCTA, TextingQuestionPicker, TextingQuestions, TextingStockPhoto, CheckInWorksheet, GuideDownloads, GuideProduct, GuideVisual, QuestionCalendar, VisitChecklist, VisitBudget, BucketListPhoto, EditorialPhoto, ArticleDownload, BucketListStarter, DailyQuestionCTA, img: (props: ComponentPropsWithoutRef<"img">) => <MdxImage {...props} assetBase={assetBase} /> };
+  return { ...baseComponents, ArticleAppCTA, TextingQuestionPicker, TextingQuestions, TextingStockPhoto, CheckInWorksheet, GuideDownloads, GuideProduct, GuideVisual, QuestionCalendar, VisitChecklist, VisitBudget, BucketListPhoto, EditorialPhoto, ArticleDownload, BucketListStarter, DailyQuestionCTA, StoreSourceLink: ArticleStoreLink, img: (props: ComponentPropsWithoutRef<"img">) => <MdxImage {...props} assetBase={assetBase} /> };
 }
 
 const baseComponents = {

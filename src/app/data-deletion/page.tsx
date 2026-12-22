@@ -80,7 +80,7 @@ export default function DataDeletionPage() {
 
         <section className="bg-white py-10 sm:py-14">
           <div className="site-container">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-700">
               Legal
             </span>
             <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl md:text-5xl">
@@ -165,7 +165,7 @@ export default function DataDeletionPage() {
               </p>
               <Link
                 href="/account-deletion"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-rose-500 hover:text-rose-600 sm:text-base"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-rose-700 hover:text-rose-800 sm:text-base"
               >
                 View account deletion instructions →
               </Link>
@@ -182,7 +182,7 @@ export default function DataDeletionPage() {
                   app, email us at{" "}
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="font-semibold text-rose-500 hover:text-rose-600"
+                    className="font-semibold text-rose-700 hover:text-rose-800"
                   >
                     {contactEmail}
                   </a>{" "}
@@ -204,7 +204,7 @@ export default function DataDeletionPage() {
                 personal data, please use the{" "}
                 <Link
                   href="/account-deletion"
-                  className="font-semibold text-rose-500 hover:text-rose-600"
+                  className="font-semibold text-rose-700 hover:text-rose-800"
                 >
                   account deletion process
                 </Link>
@@ -213,13 +213,13 @@ export default function DataDeletionPage() {
             </section>
 
             {/* Footer Note */}
-            <p className="mt-10 border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="mt-10 border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-600 sm:text-sm">
               This page is provided in compliance with Google Play Store
               requirements and applicable data protection regulations including
               GDPR.{" "}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-rose-500 hover:text-rose-600"
+                className="font-medium text-rose-700 hover:text-rose-800"
               >
                 Privacy Policy
               </Link>

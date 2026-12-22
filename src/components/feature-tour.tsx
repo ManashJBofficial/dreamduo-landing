@@ -97,14 +97,13 @@ export function FeatureTour() {
       <div className={styles.tabs} role="tablist" aria-label="Explore DreamDuo features"
         aria-orientation={vertical ? "vertical" : "horizontal"}>
         {chapters.map((chapter, index) => (
+          // The visible text names the tab: CSS shows either the desktop or the mobile label.
           <button
             key={chapter.id}
             ref={(element) => { buttons.current[index] = element; }}
             type="button"
             role="tab"
             id={`feature-tab-${chapter.id}`}
-            aria-label={chapter.label}
-            aria-describedby={vertical && active === index ? `feature-description-${chapter.id}` : undefined}
             aria-controls={`feature-panel-${chapter.id}`}
             aria-selected={active === index}
             tabIndex={active === index ? 0 : -1}
@@ -113,8 +112,8 @@ export function FeatureTour() {
             className={styles.tab}
           >
             <span className={styles.tabLabel}>{chapter.label}</span>
-            <span className={styles.mobileLabel} aria-hidden="true">{chapter.mobileLabel}</span>
-            <span id={`feature-description-${chapter.id}`} hidden={active !== index} className={styles.rowDescription}>
+            <span className={styles.mobileLabel}>{chapter.mobileLabel}</span>
+            <span hidden={active !== index} className={styles.rowDescription}>
               {chapter.description}
             </span>
           </button>

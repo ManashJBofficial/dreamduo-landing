@@ -76,7 +76,7 @@ export default function TermsPage() {
 
         <section className="bg-white py-10 sm:py-14">
           <div className="site-container">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-700">
               Legal
             </span>
             <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl md:text-5xl">

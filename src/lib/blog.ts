@@ -24,6 +24,13 @@ export interface PostFrontmatter {
   coverSubtitle?: string;
   /** Meta description and the excerpt shown on the index. Keep under ~155 chars. */
   description: string;
+  /** Optional direct answer displayed immediately below the article H1. */
+  answer?: string;
+  /**
+   * Short campaign name for the footer store links. Apple cuts the whole token at 40
+   * characters, so long slugs that start alike collide. Keep to 11 characters; defaults to the slug.
+   */
+  campaign?: string;
   /** ISO date (YYYY-MM-DD). Drives ordering and the article schema. */
   date: string;
   /** ISO date of the last meaningful edit, shared by metadata and discovery feeds. */
@@ -239,7 +246,7 @@ export function getRelatedPosts(slug: string, limit = 3): PostSummary[] {
     post.tags?.filter((t) => current.tags?.includes(t)).length ?? 0;
 
   return others
-    .sort((a, b) => sharedTagCount(b) - sharedTagCount(a) || (a.date < b.date ? 1 : -1))
+    .sort((a, b) => sharedTagCount(b) - sharedTagCount(a) || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
     .slice(0, limit);
 }
 

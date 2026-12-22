@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
 
         <section className="bg-white py-10 sm:py-14">
           <div className="site-container">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-700">
               Legal
             </span>
             <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl md:text-5xl">
@@ -465,7 +465,7 @@ export default function PrivacyPolicyPage() {
                     Account deletion:{" "}
                     <a
                       href="https://dreamduo.app/account-deletion"
-                      className="font-semibold text-rose-500 hover:text-rose-600"
+                      className="font-semibold text-rose-700 hover:text-rose-800"
                     >
                       https://dreamduo.app/account-deletion
                     </a>
@@ -474,7 +474,7 @@ export default function PrivacyPolicyPage() {
                     Data deletion:{" "}
                     <a
                       href="https://dreamduo.app/data-deletion"
-                      className="font-semibold text-rose-500 hover:text-rose-600"
+                      className="font-semibold text-rose-700 hover:text-rose-800"
                     >
                       https://dreamduo.app/data-deletion
                     </a>
@@ -488,7 +488,7 @@ export default function PrivacyPolicyPage() {
                   To make a privacy-related request, contact us at{" "}
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="font-semibold text-rose-500 hover:text-rose-600"
+                    className="font-semibold text-rose-700 hover:text-rose-800"
                   >
                     {contactEmail}
                   </a>
@@ -586,7 +586,7 @@ export default function PrivacyPolicyPage() {
                     Email:{" "}
                     <a
                       href={`mailto:${contactEmail}`}
-                      className="font-semibold text-rose-500 hover:text-rose-600"
+                      className="font-semibold text-rose-700 hover:text-rose-800"
                     >
                       {contactEmail}
                     </a>
@@ -595,7 +595,7 @@ export default function PrivacyPolicyPage() {
                     Website:{" "}
                     <a
                       href="https://dreamduo.app"
-                      className="font-semibold text-rose-500 hover:text-rose-600"
+                      className="font-semibold text-rose-700 hover:text-rose-800"
                     >
                       https://dreamduo.app
                     </a>

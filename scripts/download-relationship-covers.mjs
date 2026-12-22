@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const manifest = JSON.parse(await fs.readFile(path.join(root, "src/content/assets/relationship-guide-photos.json"), "utf8"));
+// Optional second argument: another manifest in src/content/assets, such as texting-guide-cover-photos.json.
+const manifestName = path.basename(process.argv[3] ?? "relationship-guide-photos.json");
+const manifest = JSON.parse(await fs.readFile(path.join(root, "src/content/assets", manifestName), "utf8"));
 // Optional previously downloaded originals avoid another network request.
 const source = process.argv[2];
 for (const photo of manifest) {

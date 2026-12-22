@@ -66,7 +66,7 @@ export default async function BlogPostPage({
           artworkSeed={post.slug}
           crumbs={CRUMBS}
           title={post.title}
-          description={post.description}
+          description={post.answer ?? post.description}
           date={post.date}
           updated={post.updated}
           readingMinutes={post.readingMinutes}
@@ -94,7 +94,7 @@ export default async function BlogPostPage({
 
               {post.slug === "30-spicy-questions-to-ask-your-long-distance-partner"
                 ? <ArticleAppCTA articleSlug={post.slug} position="end_article" variant="text" campaignPlacement={`blog_${post.slug}_footer`} />
-                : <BlogAppCTA placement={`blog_${post.slug}_footer`} />}
+                : <BlogAppCTA placement={`blog_${post.campaign ?? post.slug}_footer`} />}
 
               {related.length > 0 && (
                 <section className="mt-14 border-t border-slate-200 pt-10">

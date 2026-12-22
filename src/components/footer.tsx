@@ -133,6 +133,13 @@ export function Footer() {
 
         <div className="home-footer-bottom home-small flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} DreamDuo. All rights reserved.</p>
+          <p>
+            Made by{" "}
+            {/* Followed link on purpose: no nofollow. */}
+            <a href="https://www.manash.dev" target="_blank" rel="noopener" className="font-semibold text-slate-300 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-white">
+              manash.dev
+            </a>
+          </p>
           <a href="mailto:support@dreamduo.app" className="transition-colors hover:text-slate-300">
             support@dreamduo.app
           </a>

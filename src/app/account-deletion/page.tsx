@@ -80,7 +80,7 @@ export default function AccountDeletionPage() {
 
         <section className="bg-white py-10 sm:py-14">
           <div className="site-container">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-500">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-rose-700">
               Legal
             </span>
             <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl md:text-5xl">
@@ -218,24 +218,24 @@ export default function AccountDeletionPage() {
               <div className="rounded-2xl border border-rose-100 bg-rose-50 px-5 py-5 sm:px-7 sm:py-6">
                 <ul className="space-y-3 text-sm text-slate-600 sm:text-base">
                   <li className="flex gap-2">
-                    <span className="mt-0.5 shrink-0 text-rose-500">📦</span>
+                    <span className="mt-0.5 shrink-0 text-rose-700">📦</span>
                     <span>
                       Before deleting, you can{" "}
                       <strong>export your personal data</strong> as a ZIP file.
                     </span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="mt-0.5 shrink-0 text-rose-500">⚙️</span>
+                    <span className="mt-0.5 shrink-0 text-rose-700">⚙️</span>
                     <span>
                       How: <strong>Settings → Export Data → Personal Export</strong>
                     </span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="mt-0.5 shrink-0 text-rose-500">🔒</span>
+                    <span className="mt-0.5 shrink-0 text-rose-700">🔒</span>
                     <span>Rate limit: Up to <strong>3 exports per 24 hours</strong>.</span>
                   </li>
                   <li className="flex gap-2">
-                    <span className="mt-0.5 shrink-0 text-rose-500">💑</span>
+                    <span className="mt-0.5 shrink-0 text-rose-700">💑</span>
                     <span>
                       Couple data export also available if still connected to a
                       partner.
@@ -302,7 +302,7 @@ export default function AccountDeletionPage() {
                 deleting your entire account.{" "}
                 <Link
                   href="/data-deletion"
-                  className="font-semibold text-rose-500 hover:text-rose-600"
+                  className="font-semibold text-rose-700 hover:text-rose-800"
                 >
                   Learn more about data deletion options →
                 </Link>
@@ -323,7 +323,7 @@ export default function AccountDeletionPage() {
                   Email:{" "}
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="font-semibold text-rose-500 hover:text-rose-600"
+                    className="font-semibold text-rose-700 hover:text-rose-800"
                   >
                     {contactEmail}
                   </a>
@@ -337,13 +337,13 @@ export default function AccountDeletionPage() {
             </section>
 
             {/* Footer Note */}
-            <p className="mt-10 border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="mt-10 border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-600 sm:text-sm">
               This page is provided in compliance with Google Play Store
               requirements and applicable data protection regulations including
               GDPR.{" "}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-rose-500 hover:text-rose-600"
+                className="font-medium text-rose-700 hover:text-rose-800"
               >
                 Privacy Policy
               </Link>

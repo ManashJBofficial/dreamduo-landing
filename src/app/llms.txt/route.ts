@@ -18,7 +18,7 @@ export function GET() {
     "",
     "DreamDuo is available on iPhone and Android, with daily questions and a Nudge Hub alongside shared goals. Shared goals support amount, checklist, habit and time tracking. Savings progress is entered by users; DreamDuo does not connect to bank accounts or move money. A free plan is available, with optional Pro features. Check the app stores for current pricing and availability.",
     "",
-    "The blog is published by DreamDuo's founder. App comparisons disclose that publisher relationship. Guides include original planning templates and curated conversation questions; they are not independent app rankings or professional counseling. Adult intimacy guides are labeled 18+.",
+    "The blog is published by DreamDuo's founder. App comparisons disclose that publisher relationship. Guides include original planning templates and curated conversation questions; they are not independent app rankings or professional counseling. Guides about sex and intimacy are written for adult couples and carry an adult content rating.",
     "",
     "## Site and product",
     "",
